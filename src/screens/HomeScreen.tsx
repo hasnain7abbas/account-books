@@ -7,6 +7,7 @@ import type { BookSummary } from '../ledger/ledger'
 import { Amount, Link } from '../components/ui'
 import { CreateBookSheet } from './CreateBookSheet'
 import { AppHeader } from './AppHeader'
+import { InstallButton } from './InstallButton'
 
 const BACKUP_REMINDER_DAYS = 14
 
@@ -30,7 +31,7 @@ export function HomeScreen() {
 
   return (
     <>
-      <AppHeader />
+      <AppHeader actions={<InstallButton />} />
       <main className="page page--home" id="main">
         <div className="page-head">
           <div>

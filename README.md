@@ -19,7 +19,7 @@ As easy as writing in a notebook. As trustworthy as a bank statement.
 
 ### [**▶ Open the app**](https://hasnain7abbas.github.io/account-books/)
 
-<sub>Works in any modern browser, no sign-up needed. On a phone, use <b>Add to Home Screen</b> to install it like an app.</sub>
+<sub>Works in any modern browser, no sign-up needed. Tap <b>Install app</b> at the top of the app to put it on your home screen.</sub>
 
 </div>
 
@@ -100,6 +100,19 @@ The net effect is Money Out PKR 500, and the history still shows what happened a
 ## Get started
 
 **Just want to use it?** Open **https://hasnain7abbas.github.io/account-books/**. There's nothing to install, and your books stay on your own device.
+
+### Install it like an app
+
+There's no `.apk` or `.exe` to download. Account Books installs straight from the browser, gets its own icon and opens full-screen. It works offline and updates itself.
+
+| Device | How to install |
+| --- | --- |
+| **Android** (Chrome, Edge, Samsung Internet) | Tap **Install app** at the top of the app, then **Install**. Or use the browser menu ⋮ → *Install app*. |
+| **iPhone / iPad** | Open the link in **Safari** → **Share** → **Add to Home Screen** → **Add**. |
+| **Windows / Mac / Linux** (Chrome or Edge) | Click **Install app** at the top of the app, or the install icon in the address bar. In Safari on a Mac, use *File → Add to Dock*. |
+
+> [!NOTE]
+> Your books stay saved on the device through restarts and updates. They are lost if you clear the browser's data for the site or uninstall the browser, so use **Backup & export** now and then. On iPhone, the Home Screen app keeps its own books, separate from Safari, so install it first and then start recording.
 
 **Want to run or change the code?** You'll need **Node.js 20+**.
 

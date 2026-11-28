@@ -1,3 +1,4 @@
+import './app/install'
 import { StrictMode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import initSqlJs from 'sql.js'
