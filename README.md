@@ -1,79 +1,191 @@
+<div align="center">
+
+<img src="docs/logo.svg" width="72" height="72" alt="Account Books logo" />
+
 # Account Books
 
-A calm personal account book for recording **money in** and **money out**: as easy as writing in a notebook, and as trustworthy as a bank statement.
+**A calm, permanent account book for money in and money out.**<br/>
+As easy as writing in a notebook. As trustworthy as a bank statement.
 
-Once an entry is saved it stays in the book's history for good. You fix mistakes with a linked **correction**: a reversal that cancels the wrong entry exactly, plus an optional replacement with the right values. The original never disappears.
+<br/>
+
+![React](https://img.shields.io/badge/React_19-1f3a33?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-1f3a33?style=flat-square&logo=typescript&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite_(WASM)-1f3a33?style=flat-square&logo=sqlite&logoColor=white)
+![PWA](https://img.shields.io/badge/Offline_PWA-1f3a33?style=flat-square&logo=pwa&logoColor=white)
+![Vitest](https://img.shields.io/badge/Tested_with_Vitest-1f3a33?style=flat-square&logo=vitest&logoColor=white)
+
+</div>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/book-dark.png" />
+  <img src="docs/screenshots/book-light.png" alt="A book in Account Books: balance, the Money In / Money Out entry form, the monthly summary and the transaction history" />
+</picture>
+
+<br/>
+
+## The idea
+
+Most budgeting apps let you quietly edit or delete the past. Account Books doesn't.
+
+Once an entry is saved, **it stays in the book's history for good**. If you make a mistake, you correct it with a linked entry, the same way a bank does, and the original is still there to see. Every balance can be traced back, entry by entry, to where it came from.
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>✍️ Effortless</h3>
+      Pick <b>Money In</b> or <b>Money Out</b>, type the amount and save. Details are optional, and the date defaults to now.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🔒 Permanent</h3>
+      Saved entries can't be edited or deleted. The database itself refuses, not just the buttons.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🧾 Transparent</h3>
+      Every row shows the balance after it, plus when it happened and when it was actually recorded.
+    </td>
+  </tr>
+</table>
+
+## A closer look
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-entry.png" alt="Recording money out" /><br/><sub><b>Record in seconds</b></sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-history.png" alt="Transaction history with running balances" /><br/><sub><b>Running balances</b></sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-detail.png" alt="Entry details with linked correction" /><br/><sub><b>Linked corrections</b></sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-correct.png" alt="Correcting an entry" /><br/><sub><b>Fix without erasing</b></sub></td>
+  </tr>
+</table>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.png" />
+  <img src="docs/screenshots/home-light.png" alt="My Books: every book with its own balance, and a combined total" />
+</picture>
 
 ## Features
 
-- **Multiple books.** Each book has its own title, currency, colour, opening balance, entries and running balance.
-- **Fast entry.** Pick Money In or Money Out, type the amount, then Save. Details are optional, and the date defaults to now but can be backdated.
-- **Live balance.** The balance updates as soon as the save is confirmed, and every history row shows the balance after that entry.
-- **History.** Entries are grouped by month and day. You can search details (or `#12` for an entry number), filter by direction or date range, and load more as you scroll.
-- **Period summary.** Shows money in, money out and net change for a chosen month or for the whole book, alongside the opening and current balance.
-- **Corrections.** Reversal and replacement entries are linked both ways and carry an optional reason. A reversal can't itself be corrected, and an entry can only be reversed once.
-- **Archive, never delete.** Archived books keep their full history and can be restored.
-- **Audit trail.** Every book's activity log records creation, renames, setting changes, entries, corrections, archives and restores.
-- **Export and backup.** You can export a CSV statement per book, download a full JSON backup, and restore by merging a backup in without overwriting anything.
-- **Installable PWA.** Works offline. Light and dark themes follow the system setting. Mobile-first, keyboard-accessible, and respects reduced-motion settings.
+- **📚 Separate books.** Personal Expenses, Salary, University, Savings: each book has its own balance, history, currency and colour.
+- **⚡ Fast entry.** The amount field comes first, with a number pad on phones and thousands separators as you type.
+- **🕰️ Backdating.** Record something from last week and it slots into the right place, with every later balance recalculated.
+- **🔁 Corrections.** A reversal cancels the mistake exactly, and an optional replacement records the right values. All three stay linked.
+- **🔎 Search and filters.** Search by details or by entry number (`#12`), filter by money in or out, or pick a date range.
+- **📅 Monthly summary.** Money in, money out and net change for any month or for the whole book.
+- **🗄️ Archive, never delete.** Archived books keep their full history and can be restored at any time.
+- **📜 Activity log.** Every book records when it was created, renamed, archived or corrected.
+- **💾 Backup and export.** CSV statements for spreadsheets, and a full backup that can rebuild everything on another device.
+- **🌗 Light and dark.** Follows your system theme. Works on phones first, scales up to desktop, and is usable with the keyboard alone.
+- **📴 Offline and private.** Installable as an app, with no account, no server and no tracking.
 
-## Run it
+## How a correction works
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm test           # ledger unit tests (Vitest)
-npm run build      # production build in dist/
-npm run preview    # serve the production build
+You typed **PKR 5,000** for the pharmacy, but it was **PKR 500**. Nothing is overwritten. Instead:
+
+```mermaid
+flowchart LR
+    A["#12 · Pharmacy<br/>Money Out 5,000<br/><i>original, kept</i>"] -->|reversed by| B["#16 · Reversal of #12<br/>Money In 5,000<br/><i>cancels it exactly</i>"]
+    A -->|replaced by| C["#17 · Pharmacy<br/>Money Out 500<br/><i>the right value</i>"]
 ```
 
-Requires Node 20+.
+The net effect is Money Out PKR 500, and the history still shows what happened and why. An entry can only be reversed once, and a reversal can't itself be edited.
 
-## Stack and why
+## Get started
 
-| Piece | Choice | Why |
+Requires **Node.js 20+**.
+
+```bash
+git clone https://github.com/hasnain7abbas/account-books.git
+cd account-books
+npm install
+npm run dev
+```
+
+Then open **http://localhost:5173**.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the app with hot reload |
+| `npm test` | Run the ledger test suite |
+| `npm run build` | Type-check and build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
+
+> **Try it with sample data.** Run the dev server on a spare port, for example `npm run dev -- --port 5174`, and open `http://localhost:5174/?demo`. It loads five example books into that port's own storage, separate from your real books.
+
+## Your data
+
+> [!IMPORTANT]
+> Account Books is **local-first**. Your books live **only on this device**, inside your browser. Nothing is sent to a server, an analytics service or any third party. Even the fonts are bundled with the app.
+
+In-app, records can't be edited or erased. They can still be lost if the browser's site data is cleared or the device is lost. That's why backups matter:
+
+| | What it is | Use it for |
 | --- | --- | --- |
-| UI | React 19 + TypeScript + Vite | Component-based, fast, no server needed |
-| Database | SQLite (sql.js / WebAssembly) | A real relational DB with constraints and triggers that enforce immutability *inside the database*, not just in the UI |
-| Persistence | IndexedDB | The SQLite file is stored in the browser and survives restarts |
-| Offline | vite-plugin-pwa | Installable, works without a network |
-| Tests | Vitest | Runs the same ledger and database code in Node |
+| **Full backup** (`.json`) | Every book, entry, correction link and activity record | Restoring everything on a new device |
+| **CSV statement** | A readable spreadsheet of one book | Sharing, printing, your own analysis |
 
-The ledger rules live in `src/ledger/` and have no dependency on the UI. Migrations live in `src/db/schema.ts`.
+Restoring a backup **only ever adds what's missing**. It never removes or changes anything already on the device, and if the file conflicts with your records, nothing is changed at all. The home screen reminds you if you haven't backed up in two weeks.
 
-## How the data is protected
+<details>
+<summary><b>How "permanent" is enforced</b></summary>
 
-Enforced by **database triggers and constraints** (see `src/db/schema.ts`):
+<br/>
 
-- `UPDATE` and `DELETE` on posted transactions are rejected, and so are changes to audit events.
-- Books cannot be deleted, and their id and creation time cannot change.
-- A book's currency is locked once it has entries.
-- An archived book rejects new entries.
-- A reversal must exactly mirror a non-reversal entry in the same book, and each entry can be reversed at most once.
-- Amounts must be positive integers, and directions must be `IN` or `OUT`.
+Protection is built into the database itself (`src/db/schema.ts`), not just the interface:
 
-Enforced by the **ledger service** (`src/ledger/ledger.ts`):
+- **Transactions and audit events.** Triggers reject every `UPDATE` and `DELETE`.
+- **Books.** They can't be deleted, only archived, and their id and creation time can't change.
+- **Currency.** A book's currency is locked once it has entries, so past amounts never change meaning.
+- **Archived books.** They reject new entries until restored.
+- **Reversals.** A reversal must mirror its original exactly (same book, same amount, opposite direction), and a unique index allows only one reversal per entry.
 
-- **Integer money only.** Amounts are stored in minor units (paisa for PKR), so PKR 5,000.50 is stored as `500050`. Parsing and formatting work on strings, and floating-point arithmetic is never used for money.
-- **Atomic, durable writes.** Each change runs in one SQLite transaction and only reports success after the database file has been written to IndexedDB. If that write fails, memory is rolled back to the last saved copy and the form keeps your input.
-- **No duplicates.** Each entry carries an idempotency key, so a double tap or a retry posts once.
-- **Deterministic order.** Entries are sorted by opening entries first, then transaction date, then recorded-on time, then entry number. Backdated entries slot into place and the running balances after them are recalculated, while each entry keeps its true "recorded on" time.
-- **One tab at a time.** Only one browser tab can open the books at once (Web Locks), so two tabs can't overwrite each other's saves.
+The ledger service (`src/ledger/ledger.ts`) adds:
 
-## Where your data lives
+- **Whole numbers only.** Money is stored in the smallest unit, so PKR 5,000.50 is stored as `500050` paisa. Floating-point arithmetic is never used for amounts.
+- **Atomic, durable saves.** Each change runs in a single SQLite transaction and only counts as saved once it's written to storage. If that write fails, the change is rolled back and your form keeps what you typed.
+- **No double posting.** An idempotency key on every entry means a double tap or a retry records it once.
+- **Deterministic order.** Entries are sorted by transaction date, then recorded-on time, then entry number. Opening balances always sit at the start of the book.
+- **One tab at a time.** A Web Lock stops two tabs from overwriting each other's saves.
 
-**Local only.** Everything is stored in this browser on this device, and nothing is sent to any server or third party. Fonts are bundled with the app and there are no analytics.
+</details>
 
-In-app, records can't be edited or erased. They would still be lost if the browser's site data is cleared or the device is lost. So:
+<details>
+<summary><b>Tech stack and project layout</b></summary>
 
-- Use **Backup & export → Download backup** regularly. It is a complete JSON copy of every book, entry, correction link and audit event, enough to restore everything on another device. The home screen reminds you if you haven't backed up in 14 days.
-- **Restore** merges a backup in. It adds what's missing and never removes or changes existing records. If the file disagrees with a record already on the device (same ID, different content), the whole restore is cancelled.
-- A **CSV** export is a readable statement, not a backup.
-- Use "Ask browser to keep data" on the Backup screen to request persistent storage.
+<br/>
 
-## Limitations and next steps
+| Layer | Choice | Why |
+| --- | --- | --- |
+| UI | React 19, TypeScript, Vite | Fast, component-based, no server required |
+| Database | SQLite via sql.js (WebAssembly) | Real constraints and triggers that enforce immutability |
+| Storage | IndexedDB | Keeps the database file between visits |
+| Offline | vite-plugin-pwa | Installable, works without a connection |
+| Tests | Vitest | Runs the real ledger and database in Node |
 
-- **No sync.** Books don't sync between devices. Moving them requires a backup and restore. Real multi-device use would need a server-backed database (for example PostgreSQL) with authentication and the same immutability rules enforced server-side.
-- **Not tamper-proof.** Someone with direct access to the browser's storage could still replace the database file. A future hash chain over entries would make tampering detectable.
-- **Positive opening balances only.** A book can't start below zero; it can still go negative later.
-- **No PDF statement yet.**
+```text
+src/
+├── db/          schema & migrations, storage, transactional store
+├── ledger/      business rules, money maths, CSV & backup (+ tests)
+├── screens/     My Books, Book, Entry details, Correction, Settings, Backup
+├── components/  amounts, sheets, inputs, direction picker
+├── app/         routing, formatting, app context
+└── dev/         sample data for demos and screenshots
+```
+
+The ledger has no dependency on the UI, so its rules are tested directly: balances, reversals, immutability, backdating, duplicates, failed saves, archiving and backup round-trips.
+
+</details>
+
+## Roadmap
+
+- [ ] PDF statements
+- [ ] Optional sync across devices, with server-side immutability and sign-in
+- [ ] Hash-chained entries, to make tampering with stored records detectable
+- [ ] Books that start with a negative balance
+
+<br/>
+
+<div align="center">
+<sub>Made for keeping honest books.</sub>
+</div>

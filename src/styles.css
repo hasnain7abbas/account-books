@@ -472,6 +472,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .book-card__add { position: relative; z-index: 2; }
 .book-card--archived .book-card__spine { opacity: 0.45; }
 .dot { margin: 0 6px; }
+.nowrap { white-space: nowrap; }
 
 .home-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .home-link {
@@ -1053,14 +1054,20 @@ input[type='datetime-local'].input, input[type='date'].input { font-variant-nume
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .dir-option__hint { display: none; }
   .dir-option__face { min-height: 52px; padding: 8px 10px; gap: 8px; }
   .dir-option .dir-icon { width: 28px; height: 28px; }
-  .summary__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .summary__grid { grid-template-columns: 1fr; gap: 6px; }
   .summary__grid > div { display: flex; justify-content: space-between; align-items: baseline; }
+  .summary__grid dd { margin: 0; }
 }
 
 @media (max-width: 639px) {
   .page-head .btn--primary { min-height: 40px; padding: 0 16px; }
+  .linked { grid-template-columns: 1fr auto auto; row-gap: 2px; }
+  .linked__label { grid-column: 1 / -1; width: auto; }
 }

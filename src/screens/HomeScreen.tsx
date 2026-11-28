@@ -124,9 +124,11 @@ export function BookCard({ book, archived = false }: { book: BookSummary; archiv
         <Amount minor={book.balanceMinor} currency={book.currencyCode} size="lg" className="book-card__balance" />
         <div className="book-card__foot">
           <span className="book-card__meta">
-            {archived ? 'Archived' : 'Updated'} {relativeTime(archived && book.archivedAt ? book.archivedAt : book.lastActivityAt)}
+            <span className="nowrap">
+              {archived ? 'Archived' : 'Updated'} {relativeTime(archived && book.archivedAt ? book.archivedAt : book.lastActivityAt)}
+            </span>
             <span className="dot" aria-hidden>·</span>
-            {book.entryCount} {book.entryCount === 1 ? 'entry' : 'entries'}
+            <span className="nowrap">{book.entryCount} {book.entryCount === 1 ? 'entry' : 'entries'}</span>
           </span>
           {!archived && (
             <button

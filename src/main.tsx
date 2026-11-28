@@ -41,6 +41,9 @@ async function start() {
   try {
     const SQL = await initSqlJs({ locateFile: () => wasmUrl })
     const store = await Store.open(SQL, new IndexedDbAdapter())
+    if (import.meta.env.DEV && new URLSearchParams(location.search).has('demo')) {
+      await (await import('./dev/demo')).seedDemo(store)
+    }
     const ledger = new Ledger(store)
     root.render(
       <StrictMode>
