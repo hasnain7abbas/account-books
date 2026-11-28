@@ -15,6 +15,12 @@ As easy as writing in a notebook. As trustworthy as a bank statement.
 ![PWA](https://img.shields.io/badge/Offline_PWA-1f3a33?style=flat-square&logo=pwa&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Tested_with_Vitest-1f3a33?style=flat-square&logo=vitest&logoColor=white)
 
+<br/>
+
+### [**▶ Open the app**](https://hasnain7abbas.github.io/account-books/)
+
+<sub>Works in any modern browser, no sign-up needed. On a phone, use <b>Add to Home Screen</b> to install it like an app.</sub>
+
 </div>
 
 <br/>
@@ -93,7 +99,9 @@ The net effect is Money Out PKR 500, and the history still shows what happened a
 
 ## Get started
 
-Requires **Node.js 20+**.
+**Just want to use it?** Open **https://hasnain7abbas.github.io/account-books/**. There's nothing to install, and your books stay on your own device.
+
+**Want to run or change the code?** You'll need **Node.js 20+**.
 
 ```bash
 git clone https://github.com/hasnain7abbas/account-books.git
